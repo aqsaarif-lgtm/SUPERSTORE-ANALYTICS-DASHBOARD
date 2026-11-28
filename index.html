@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Superstore Analytics Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+ 
+<link rel="icon" type="image/png" href="./favicon.png">
+
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#">
+      <span class="brand-mark">S</span>
+      <span><strong>Superstore</strong><small>ANALYTICS</small></span>
+    </a>
+
+    <div class="side-label">WORKSPACE</div>
+    <nav class="side-nav">
+      <a class="nav-link active" href="#overview">▦ &nbsp; Overview</a>
+      <a class="nav-link" href="#analytics">◫ &nbsp; Analytics</a>
+      <a class="nav-link" href="#products">▤ &nbsp; Products</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="side-label">REPORTING</div>
+      <button class="nav-link" id="sidebarExport">⇩ &nbsp; Export report</button>
+      <div class="sidebar-note">
+        <span class="live-dot"></span> Dashboard is live
+        <small>Sample business data</small>
+      </div>
+    </div>
+    <div class="sidebar-footer">© 2026 Superstore Analytics</div>
+  </aside>
+
+  <main class="main-content" id="overview">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn">☰</button>
+      <div class="breadcrumb">Workspace / <strong>Overview</strong></div>
+      <div class="topbar-right">
+        <span class="status-pill"><i></i> Live dashboard</span>
+        <div class="avatar">SA</div>
+      </div>
+    </header>
+
+    <section class="page-heading">
+      <div>
+        <p class="eyebrow">BUSINESS INTELLIGENCE</p>
+        <h1>Business Overview</h1>
+        <p class="subtitle">Track performance, discover trends and make smarter decisions.</p>
+      </div>
+      <button class="primary-btn" id="exportBtn">⇩ Export CSV</button>
+    </section>
+
+    <section class="filter-bar">
+      <div class="filter-title">⚙ Filters</div>
+      <label>Date range
+        <select id="dateFilter">
+          <option value="all">All time</option>
+          <option value="30">Last 30 days</option>
+          <option value="90">Last 90 days</option>
+          <option value="180">Last 6 months</option>
+        </select>
+      </label>
+      <label>Region
+        <select id="regionFilter">
+          <option value="all">All regions</option>
+          <option>Central</option>
+          <option>East</option>
+          <option>South</option>
+          <option>West</option>
+        </select>
+      </label>
+      <label>Category
+        <select id="categoryFilter">
+          <option value="all">All categories</option>
+          <option>Furniture</option>
+          <option>Office Supplies</option>
+          <option>Technology</option>
+        </select>
+      </label>
+      <button class="reset-btn" id="resetBtn">Reset filters</button>
+    </section>
+
+    <section class="kpi-grid">
+      <article class="kpi-card">
+        <div class="kpi-top">Total Sales <span class="kpi-icon blue">$</span></div>
+        <h2 id="salesKpi">$0</h2>
+        <div class="kpi-foot"><span class="trend">↗ 12.8%</span> vs. previous period</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-top">Total Profit <span class="kpi-icon green">↗</span></div>
+        <h2 id="profitKpi">$0</h2>
+        <div class="kpi-foot"><span class="trend">↗ 8.4%</span> vs. previous period</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-top">Total Orders <span class="kpi-icon purple">▣</span></div>
+        <h2 id="ordersKpi">0</h2>
+        <div class="kpi-foot"><span class="trend">↗ 6.2%</span> vs. previous period</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-top">Customers <span class="kpi-icon orange">♙</span></div>
+        <h2 id="customersKpi">0</h2>
+        <div class="kpi-foot"><span class="trend">↗ 4.6%</span> vs. previous period</div>
+      </article>
+    </section>
+
+    <section class="chart-grid" id="analytics">
+      <article class="panel revenue-panel">
+        <div class="panel-heading">
+          <div><h3>Revenue Overview</h3><p>Monthly sales performance</p></div>
+          <span class="panel-tag">SALES TREND</span>
+        </div>
+        <div class="chart-wrap revenue-wrap"><canvas id="revenueChart"></canvas></div>
+      </article>
+
+      <article class="panel region-panel">
+        <div class="panel-heading">
+          <div><h3>Sales by Region</h3><p>Regional contribution</p></div>
+          <span class="more-mark">•••</span>
+        </div>
+        <div class="chart-wrap region-wrap"><canvas id="regionChart"></canvas></div>
+        <div class="region-legend" id="regionLegend"></div>
+      </article>
+
+      <article class="panel category-panel">
+        <div class="panel-heading">
+          <div><h3>Category Performance</h3><p>Sales across product categories</p></div>
+          <span class="more-mark">•••</span>
+        </div>
+        <div class="chart-wrap category-wrap"><canvas id="categoryChart"></canvas></div>
+      </article>
+
+      <article class="panel segment-panel">
+        <div class="panel-heading">
+          <div><h3>Customer Segments</h3><p>Customer distribution</p></div>
+          <span class="panel-tag">CUSTOMERS</span>
+        </div>
+        <div class="segment-content" id="segmentContent"></div>
+      </article>
+    </section>
+
+    <section class="panel products-panel" id="products">
+      <div class="panel-heading products-heading">
+        <div><h3>Top Performing Products</h3><p>Product-level sales and profitability</p></div>
+        <span class="table-count" id="tableCount">0 products</span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>PRODUCT</th><th>CATEGORY</th><th>REGION</th>
+              <th>UNITS</th><th>SALES</th><th>PROFIT</th><th>PERFORMANCE</th>
+            </tr>
+          </thead>
+          <tbody id="productTable"></tbody>
+        </table>
+      </div>
+      <div class="table-footer">
+        <span id="tableSummary">Showing products</span>
+        <span>Values in USD</span>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      Built for business insights • Global Superstore sample dataset
+    </footer>
+  </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
